@@ -1,122 +1,134 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Segurança Digital para Idosos</title>
+    <title>Óptica na Escola - Portal Educativo de Física</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-    <!-- MENU DE ACESSIBILIDADE -->
-    <nav class="barra-acessibilidade" aria-label="Controles de Acessibilidade">
-        <button id="btnAumentaTexto" class="botao-controle" title="Aumentar texto">A+</button>
-        <button id="btnDiminuiTexto" class="botao-controle" title="Diminuir texto">A-</button>
-        <button id="btnVoz" class="botao-controle botao-leitura" >🔊</button>
-    </nav>
+    <!-- Barra de Ferramentas de Acessibilidade -->
+    <div class="accessibility-bar" role="region" aria-label="Ferramentas de Acessibilidade">
+        <span>Acessibilidade:</span>
+        <div class="acc-buttons">
+            <button class="acc-btn" onclick="readPage()" title="Ouvir conteúdo da página">
+                🔊 Ouvir Texto
+            </button>
+            <button class="acc-btn" onclick="stopSpeech()" title="Parar leitura em voz alta">
+                ⏹️ Parar Leitura
+            </button>
+            <button class="acc-btn" onclick="changeFontSize(1)" title="Aumentar tamanho do texto">
+                A+ Aumentar
+            </button>
+            <button class="acc-btn" onclick="changeFontSize(-1)" title="Diminuir tamanho do texto">
+                A- Diminuir
+            </button>
+            <button class="acc-btn" onclick="resetFontSize()" title="Restaurar tamanho padrão">
+                A Restaurar
+            </button>
+            <button class="acc-btn" onclick="toggleContrast()" title="Alternar Alto Contraste">
+                🌓 Alto Contraste
+            </button>
+        </div>
+    </div>
 
-    <main>
+    <!-- Header Principal -->
+    <header>
+        <h1>Óptica na Escola</h1>
+        <p>Explorando a Ciência da Luz, Lentes e Visão na Sala de Aula</p>
+    </header>
 
-        <!-- 1. INÍCIO -->
-        <section class="banner">
-            <h1>Guia de Segurança Digital</h1>
-            <p style="margin-bottom: 30px;">Proteja-se e navegue com tranquilidade.</p>
-            <a href="#contato-ajuda" class="botao-ajuda">PRECISO DE AJUDA AGORA</a>
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Coluna Principal -->
+        <section class="main-content">
+            
+            <!-- Artigo Introdutório -->
+            <article class="card">
+                <h2>O que é Óptica?</h2>
+                <p>
+                    A <strong>Óptica</strong> é o ramo da Física que estuda a luz, seus fenômenos e suas interações com a matéria. 
+                    No ambiente escolar, a óptica nos ajuda a compreender desde como os nossos olhos enxergam o mundo até o funcionamento de tecnologias modernas como telescópios, microscópios, câmeras fotográficas e a internet por fibra óptica.
+                </p>
+                <p>
+                    Principais conceitos estudados:
+                </p>
+                <ul>
+                    <li><strong>Reflexão da Luz:</strong> Espelhos planos e esféricos.</li>
+                    <li><strong>Refração da Luz:</strong> Passagem da luz entre meios e formação de arco-íris.</li>
+                    <li><strong>Lentes e Visão Humana:</strong> Miopia, hipermetropia e correção com óculos.</li>
+                </ul>
+            </article>
+
+            <!-- Espaço para Vídeo Educativo -->
+            <section class="card">
+                <h2>Vídeo Educativo</h2>
+                <p>Assista ao vídeo explicativo sobre os conceitos fundamentais de refração e reflexão da luz:</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Vídeo sobre Óptica" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <!-- Espaço para Imagens e Experimentos -->
+            <section class="card">
+                <h2>Galeria de Imagens e Experimentos</h2>
+                <p>Confira algumas das imagens ilustrativas e modelos experimentais de óptica para aplicação em aula:</p>
+                
+                <div class="image-grid">
+                    <div class="img-card">
+                        <img src="https://via.placeholder.com/300x200?text=Prisma+de+Luz" alt="Prisma dispersando a luz branca nas cores do arco-íris" class="responsive-img">
+                        <div class="img-caption">Dispersão da Luz em Prisma</div>
+                    </div>
+                    <div class="img-card">
+                        <img src="https://via.placeholder.com/300x200?text=Lentes+Convexa+e+Concava" alt="Esquema demonstrativo de lentes convergentes e divergentes" class="responsive-img">
+                        <div class="img-caption">Comportamento das Lentes</div>
+                    </div>
+                    <div class="img-card">
+                        <img src="https://via.placeholder.com/300x200?text=Experimento+Caseiro" alt="Caixa escura e raio laser para estudo da reflexão" class="responsive-img">
+                        <div class="img-caption">Experimento de Reflexão com Laser</div>
+                    </div>
+                </div>
+            </section>
+
         </section>
 
-        <div class="conteudo">
-
-            <div class="modal-fundo">
-
-                <!-- SEÇÃO DE DESTINO DO BOTÃO DE AJUDA -->
-                <section id="contato-ajuda" style="margin-top: 60px; background: #eef;" class="modal-conteudo">
-                    <h2 style="margin-top: 0;">O que fazer agora?</h2>
-                    <p>Se você acha que caiu em um golpe ou está com medo de uma mensagem:</p>
-                    <ol>
-                        <li><strong>Pare tudo o que está fazendo.</strong></li>
-                        <li><strong>Ligue para um filho, neto ou amigo próximo.</strong></li>
-                        <li><strong>Ligue para o seu banco</strong> usando o número que está atrás do seu cartão.</li>
-                        <li><strong>Registre um Boletim de Ocorrência</strong> na delegacia mais próxima ou pela
-                            internet.
-                        </li>
-                    </ol>
-                    <button class="botao-ajuda botao-fechar">Fechar</button>
-                </section>
+        <!-- Barra Lateral (Sidebar) -->
+        <aside class="sidebar">
+            
+            <!-- Link Externo Recomendado -->
+            <div class="card">
+                <h2>Recurso Interativo</h2>
+                <p>Acesse simulações virtuais interativas sobre óptica geométrica e refração no portal PhET da Universidade do Colorado:</p>
+                <div class="external-link-box">
+                    <strong>Simuladores PhET de Óptica</strong>
+                    <p class="small-text">Interaja com raios de luz, lentes e espelhos em tempo real.</p>
+                    <a href="https://phet.colorado.phet.io/sims/html/bending-light/latest/bending-light_pt_BR.html" target="_blank" rel="noopener noreferrer" class="btn-link">
+                        Acessar Simulador 🔗
+                    </a>
+                </div>
             </div>
 
+            <!-- Guia de Estudo -->
+            <div class="card">
+                <h2>Guia de Estudo</h2>
+                <p>Dicas para aprender óptica na prática:</p>
+                <ol>
+                    <li>Faça anotações dos conceitos de reflexão e refração.</li>
+                    <li>Utilize os simuladores virtuais indicados.</li>
+                    <li>Assista aos vídeos demonstrativos antes das aulas práticas.</li>
+                </ol>
+            </div>
 
-            <!-- 2. DICAS IMPORTANTES -->
-            <section id="dicas">
-                <h2>Dicas Importantes</h2>
-                <div class="grade-dicas">
-                    <div class="cartao-dica">
-                        <strong>1. Use senhas longas</strong>
-                        Prefira frases que você gosta em vez de apenas números. Exemplo: "EuAmoMinhaFamilia2024!".
-                    </div>
-                    <div class="cartao-dica">
-                        <strong>2. Desconfie de urgência</strong>
-                        Se alguém pedir dinheiro rápido dizendo que é emergência, pare e ligue para a pessoa antes.
-                    </div>
-                    <div class="cartao-dica">
-                        <strong>3. Não clique em tudo</strong>
-                        Links que prometem prêmios ou dinheiro fácil geralmente são armadilhas.
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. DIREITOS NA INTERNET -->
-            <section id="direitos">
-                <h2>Direitos na Internet</h2>
-                <div class="caixa-direitos">
-                    <p>Você sabia que no Brasil existe o <strong>Marco Civil da Internet</strong> e a
-                        <strong>LGPD</strong>?
-                        Essas leis garantem que você tenha direitos básicos no mundo digital:</p>
-                    <ul>
-                        <li><strong>Privacidade:</strong> Suas conversas e dados pessoais não podem ser expostos sem sua
-                            permissão.</li>
-                        <li><strong>Liberdade de Expressão:</strong> Você tem o direito de se manifestar, desde que não
-                            ofenda ninguém.</li>
-                        <li><strong>Proteção de Dados:</strong> Empresas devem cuidar bem das suas informações (nome,
-                            CPF,
-                            endereço).</li>
-                        <li><strong>Direito ao Esquecimento:</strong> Em alguns casos, você pode pedir que informações
-                            antigas sobre você sejam removidas.</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- 4. COMO SABER SE ESTOU CAINDO EM UM GOLPE? -->
-            <section id="golpes">
-                <h2>Sinais de um Golpe</h2>
-                <p style="margin-bottom: 20px;">Fique atento a estas atitudes suspeitas:</p>
-                <ul class="alerta-golpe">
-                    <li><strong>Pedido de segredo:</strong> O golpista pede para você não contar para ninguém sobre a
-                        conversa ou a transação.</li>
-                    <li><strong>Erros de português:</strong> Mensagens de bancos ou empresas famosas com muitos erros de
-                        escrita são sinais claros de fraude.</li>
-                    <li><strong>Falso funcionário:</strong> Pessoas que ligam dizendo ser do banco e pedem para você
-                        confirmar sua senha ou entregar o cartão.</li>
-                    <li><strong>Número desconhecido com foto de conhecido:</strong> Alguém usa a foto de um parente seu
-                        e
-                        diz: "Mudei meu número, me faz um PIX?".</li>
-                </ul>
-            </section>
-
-
-
-        </div>
-
-        <footer>
-            <p><strong>Segurança Digital para a Melhor Idade</strong></p>
-            <p>Este guia é informativo. Nunca compartilhe sua senha com estranhos.</p>
-        </footer>
+        </aside>
     </main>
 
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Óptica na Escola - Projeto Educativo de Física. Todos os direitos reservados.</p>
+    </footer>
 
+    <!-- Vínculo com o arquivo JavaScript externo -->
     <script src="script.js"></script>
-
 </body>
-
 </html>

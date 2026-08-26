@@ -1,77 +1,47 @@
-// CÓDIGO DO MODAL 
-const btnAjuda = document.querySelector(".botao-ajuda");
-const btnFechar = document.querySelector(".botao-fechar");
-const modal = document.querySelector(".modal-fundo");
+// Controle de Tamanho da Fonte
+let currentFontSize = 16;
 
-if (btnAjuda && modal) {
-    btnAjuda.addEventListener("click", () => modal.style.display = "block");
-}
-if (btnFechar && modal) {
-    btnFechar.addEventListener("click", () => modal.style.display = "none");
+function changeFontSize(delta) {
+    currentFontSize += delta * 2;
+    if (currentFontSize < 12) currentFontSize = 12;
+    if (currentFontSize > 24) currentFontSize = 24;
+    document.documentElement.style.setProperty('--font-size-base', currentFontSize + 'px');
 }
 
-// TAMANHO DE FONTES
-let tamanhoFonteAtual = 16;
-const passo = 2;
-const FONTE_MINIMA = 12;
-const FONTE_MAXIMA = 24;
-
-const btnAumentaFonte = document.getElementById("btnAumentaTexto");
-const btnDiminuiFonte = document.getElementById("btnDiminuiTexto");
-
-if (btnAumentaFonte) {
-    btnAumentaFonte.addEventListener("click", () => {
-        if (tamanhoFonteAtual < FONTE_MAXIMA) {
-            tamanhoFonteAtual += passo;
-            document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
-        }
-    });
+function resetFontSize() {
+    currentFontSize = 16;
+    document.documentElement.style.setProperty('--font-size-base', '16px');
 }
 
-if (btnDiminuiFonte) {
-    btnDiminuiFonte.addEventListener("click", () => {
-        if (tamanhoFonteAtual > FONTE_MINIMA) {
-            tamanhoFonteAtual -= passo;
-            document.documentElement.style.fontSize = `${tamanhoFonteAtual}px`;
-        }
-    });
+// Controle de Alto Contraste
+function toggleContrast() {
+    document.body.classList.toggle('high-contrast');
 }
 
-// LEITURA DE TELA (TEXT-TO-SPEECH)
-let lendo = false;
-const btnLeitura = document.querySelector(".botao-leitura");
+// Leitura em Voz Alta (Web Speech API)
+let speechSynth = window.speechSynthesis;
+let speechUtterance = null;
 
-if (btnLeitura) {
-    btnLeitura.addEventListener("click", alternarLeitura);
-}
+function readPage() {
+    if ('speechSynthesis' in window) {
+        // Cancela leitura atual caso já esteja rodando
+        speechSynth.cancel();
 
-function alternarLeitura() {
-    // Se não houver suporte no navegador
-    if (!('speechSynthesis' in window)) return;
+        // Obtém o texto do cabeçalho e do conteúdo principal
+        const textToRead = document.querySelector('header').innerText + ". " + document.querySelector('main').innerText;
+        
+        speechUtterance = new SpeechSynthesisUtterance(textToRead);
+        speechUtterance.lang = 'pt-BR';
+        speechUtterance.rate = 1.0;
 
-    if (speechSynthesis.speaking) {
-        if (speechSynthesis.paused) {
-            speechSynthesis.resume();
-        } else {
-            speechSynthesis.pause();
-        }
-        return;
+        speechSynth.speak(speechUtterance);
+    } else {
+        alert("Seu navegador não suporta a funcionalidade de leitura em voz alta.");
     }
-
-    const conteudo = document.querySelector("main");
-    if (!conteudo) return;
-
-    const fala = new SpeechSynthesisUtterance(conteudo.innerText);
-    fala.lang = "pt-BR";
-
-    fala.onend = finalizarLeitura;
-    fala.onerror = finalizarLeitura; // Limpa o estado em caso de erro
-
-    speechSynthesis.cancel(); // Limpa leituras anteriores pendentes
-    speechSynthesis.speak(fala);
-    lendo = true;
 }
 
-function finalizarLeitura() {
-    lendo = false;
+function stopSpeech() {
+    if ('speechSynthesis' in window && speechSynth.speaking) {
+        speechSynth.cancel();
+    }
 }
